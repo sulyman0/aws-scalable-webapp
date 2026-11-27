@@ -1,0 +1,153 @@
+:root {
+  --paper: #eef1ec;
+  --ink: #1c2b33;
+  --muted: #5e6e75;
+  --line: #c9d1cc;
+  --az-a: #1f6e8c;
+  --az-b: #b7791f;
+  --az-c: #6b4c9a;
+  --az-x: #8a9499;
+  --font: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #121a1e;
+    --ink: #e6ecea;
+    --muted: #93a2a8;
+    --line: #2a363c;
+    --az-a: #58a9c9;
+    --az-b: #e0a84a;
+    --az-c: #a68ad1;
+    --az-x: #6f7c82;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 10vh, 7rem) 1.5rem 3rem;
+}
+
+.intro { margin: 0; color: var(--muted); }
+
+.instance {
+  margin: 0.25rem 0 0;
+  font-size: clamp(2rem, 7.5vw, 4.25rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.zone {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
+  font-size: 1.25rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 2px;
+  background: var(--az-x);
+}
+
+.z-a { background: var(--az-a); }
+.z-b { background: var(--az-b); }
+.z-c { background: var(--az-c); }
+
+.traffic {
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.traffic h2 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.strip {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar {
+  flex: 1 1 0;
+  height: 55%;
+  min-width: 3px;
+  border-radius: 1px;
+}
+
+.bar.current {
+  height: 100%;
+  animation: rise 600ms ease-out;
+}
+
+@keyframes rise {
+  from { height: 55%; }
+  to { height: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar.current { animation: none; }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+.legend li { display: flex; align-items: center; gap: 0.45rem; }
+
+.total { margin: 1.25rem 0 0; }
+
+.notice {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--az-b);
+  background: color-mix(in srgb, var(--az-b) 10%, transparent);
+}
+
+footer {
+  margin-top: 3.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

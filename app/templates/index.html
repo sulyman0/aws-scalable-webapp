@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Served by {{ info.instance_id }}</title>
+  <link rel="stylesheet" href="{{ static_url }}/style.css">
+  <link rel="icon" type="image/svg+xml" href="{{ static_url }}/favicon.svg">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="intro">Your request was answered by</p>
+      <h1 class="instance">{{ info.instance_id }}</h1>
+      <p class="zone"><span class="swatch z-{{ zone }}" aria-hidden="true"></span>{{ info.az }}</p>
+    </header>
+
+    <section class="traffic" aria-labelledby="traffic-title">
+      <h2 id="traffic-title">Recent requests, newest first</h2>
+      {% if stats and stats.recent %}
+        <ol class="strip">
+          {% for v in stats.recent %}
+          <li class="bar z-{{ v.zone }}{% if loop.first %} current{% endif %}"
+              title="{{ v.instance_id }} in {{ v.az }} at {{ v.at }}">
+            <span class="visually-hidden">{{ v.instance_id }} in {{ v.az }} at {{ v.at }}</span>
+          </li>
+          {% endfor %}
+        </ol>
+        <ul class="legend">
+          {% for az, count in stats.zones %}
+          <li><span class="swatch z-{{ zone_class(az) }}" aria-hidden="true"></span>{{ az }}: {{ count }}</li>
+          {% endfor %}
+        </ul>
+        <p class="total">{{ "{:,}".format(stats.total) }} requests stored in the database so far.</p>
+      {% elif stats and stats.error %}
+        <p class="notice">The database is not reachable right now, so this request was not recorded. The page still loads because instances stay healthy without it. Check the RDS instance and the database security group.</p>
+      {% else %}
+        <p class="notice">No database is configured, so requests are not recorded. Set DB_HOST to connect one.</p>
+      {% endif %}
+    </section>
+
+    <footer>
+      <p>Release {{ version }}. Refresh to send another request through the load balancer.</p>
+    </footer>
+  </main>
+</body>
+</html>

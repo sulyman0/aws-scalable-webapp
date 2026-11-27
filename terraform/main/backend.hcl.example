@@ -1,0 +1,2 @@
+bucket = "webapp-tfstate-REPLACE_ME"
+region = "eu-central-1"

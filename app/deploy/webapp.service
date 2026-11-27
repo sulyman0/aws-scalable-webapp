@@ -1,0 +1,16 @@
+[Unit]
+Description=Demo web application (gunicorn)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=webapp
+Group=webapp
+EnvironmentFile=/etc/webapp/webapp.env
+ExecStart=/opt/webapp/current/deploy/start.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

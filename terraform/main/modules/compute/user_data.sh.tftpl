@@ -1,0 +1,44 @@
+#!/bin/bash
+# Bootstraps an application instance. Rendered by Terraform's templatefile(),
+# so Terraform values use dollar-brace syntax and shell variables use $VAR.
+set -euxo pipefail
+exec > >(tee -a /var/log/webapp-bootstrap.log) 2>&1
+
+REGION="${region}"
+ARTIFACT_BUCKET="${artifact_bucket}"
+ARTIFACT_PARAM="${artifact_param}"
+
+dnf install -y python3.11 python3.11-pip unzip
+
+id webapp >/dev/null 2>&1 || useradd --system --home-dir /opt/webapp --shell /sbin/nologin webapp
+
+# Which release to run lives in SSM Parameter Store; CI/CD updates it on deploy.
+ARTIFACT_KEY=$(aws ssm get-parameter --region "$REGION" --name "$ARTIFACT_PARAM" --query Parameter.Value --output text)
+RELEASE_DIR="/opt/webapp/releases/$(basename "$ARTIFACT_KEY" .zip)"
+mkdir -p "$RELEASE_DIR" /etc/webapp
+aws s3 cp --region "$REGION" "s3://$ARTIFACT_BUCKET/$ARTIFACT_KEY" /tmp/app.zip
+unzip -oq /tmp/app.zip -d "$RELEASE_DIR"
+ln -sfn "$RELEASE_DIR" /opt/webapp/current
+
+python3.11 -m venv /opt/webapp/venv
+/opt/webapp/venv/bin/pip install --quiet --upgrade pip
+/opt/webapp/venv/bin/pip install --quiet -r /opt/webapp/current/requirements.txt
+chmod +x /opt/webapp/current/deploy/*.sh
+chown -R webapp:webapp /opt/webapp
+
+# Non-secret settings only. The DB password is fetched at start-up by start.sh.
+cat > /etc/webapp/webapp.env <<ENVFILE
+AWS_REGION=$REGION
+AWS_DEFAULT_REGION=$REGION
+DB_HOST=${db_host}
+DB_PORT=${db_port}
+DB_NAME=${db_name}
+DB_SECRET_ARN=${db_secret_arn}
+STATIC_URL=${static_url}
+APP_VERSION=$ARTIFACT_KEY
+ENVFILE
+chmod 644 /etc/webapp/webapp.env
+
+cp /opt/webapp/current/deploy/webapp.service /etc/systemd/system/webapp.service
+systemctl daemon-reload
+systemctl enable --now webapp
