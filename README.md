@@ -23,6 +23,8 @@ The application itself is deliberately small: each page shows which EC2 instance
 
 ![Architecture diagram](docs/architecture.svg)
 
+The editable source is [`architecture.drawio`](architecture.drawio) (open it in [diagrams.net](https://app.diagrams.net) or the draw.io VS Code extension). Copies of both the `.drawio` and `.svg` are kept in the repository root and in `docs/`.
+
 ### How a request flows
 
 1. The browser resolves the app's hostname (a Route 53 alias record when a custom domain is configured, otherwise the ALB's DNS name).
@@ -78,6 +80,8 @@ The application itself is deliberately small: each page shows which EC2 instance
 
 ```
 .
+├── architecture.drawio          editable architecture diagram (diagrams.net)
+├── architecture.svg             rendered architecture diagram
 ├── app/                         Flask application
 │   ├── app.py, templates/, static/, tests/
 │   └── deploy/                  systemd unit + start script used on EC2
@@ -92,7 +96,7 @@ The application itself is deliberately small: each page shows which EC2 instance
 │   ├── check-distribution.sh    shows traffic spread across instances/AZs
 │   ├── cpu-stress.sh            triggers a scale-out via SSM Run Command
 │   └── waf-test.sh              shows WAF blocking SQLi and XSS
-└── docs/architecture.svg
+└── docs/                        architecture.drawio + architecture.svg
 ```
 
 ## Cost

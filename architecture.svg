@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" width="1400" height="1000" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#232F3E"/></marker></defs>
+<rect width="1400" height="1000" fill="#FFFFFF"/>
+<text x="30" y="40" font-size="22" font-weight="700" fill="#232F3E">Scalable web application on AWS: ALB, Auto Scaling, RDS, CloudFront</text>
+<text x="30" y="62" font-size="13" fill="#5F6B7A">All infrastructure defined in Terraform. Dashed outlines are optional or mode-dependent components.</text>
+<rect x="625.0" y="78.0" width="150" height="54" rx="6" fill="#FFFFFF" stroke="#232F3E" stroke-width="1.5"/>
+<rect x="625.0" y="78.0" width="8" height="54" rx="3" fill="#232F3E"/>
+<text x="643.0" y="100.0" font-size="14" font-weight="600" fill="#232F3E">Users</text>
+<text x="643.0" y="118.0" font-size="11.5" fill="#5F6B7A">Browser / curl</text>
+<rect x="355.0" y="78.0" width="230" height="54" rx="6" fill="#FFFFFF" stroke="#8C4FFF" stroke-width="1.5" stroke-dasharray="5,4"/>
+<rect x="355.0" y="78.0" width="8" height="54" rx="3" fill="#8C4FFF"/>
+<text x="373.0" y="100.0" font-size="14" font-weight="600" fill="#232F3E">Route 53</text>
+<text x="373.0" y="118.0" font-size="11.5" fill="#5F6B7A">DNS alias + health check (optional)</text>
+<rect x="25.0" y="613.0" width="170" height="54" rx="6" fill="#FFFFFF" stroke="#232F3E" stroke-width="1.5"/>
+<rect x="25.0" y="613.0" width="8" height="54" rx="3" fill="#232F3E"/>
+<text x="43.0" y="635.0" font-size="14" font-weight="600" fill="#232F3E">Terraform + AWS CLI</text>
+<text x="43.0" y="653.0" font-size="11.5" fill="#5F6B7A">run from your workstation</text>
+<rect x="250" y="150" width="1130" height="830" rx="4" fill="none" stroke="#232F3E" stroke-width="1.5"/>
+<text x="262" y="172" font-size="14" font-weight="600" fill="#232F3E">AWS Cloud</text>
+<rect x="1100.0" y="178.0" width="200" height="54" rx="6" fill="#FFFFFF" stroke="#8C4FFF" stroke-width="1.5"/>
+<rect x="1100.0" y="178.0" width="8" height="54" rx="3" fill="#8C4FFF"/>
+<text x="1118.0" y="200.0" font-size="14" font-weight="600" fill="#232F3E">CloudFront</text>
+<text x="1118.0" y="218.0" font-size="11.5" fill="#5F6B7A">CDN for static assets</text>
+<rect x="270" y="245" width="1090" height="720" rx="4" fill="none" stroke="#00A4A6" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="282" y="267" font-size="14" font-weight="600" fill="#00A4A6">Region (eu-central-1)</text>
+<rect x="290" y="285" width="740" height="660" rx="4" fill="none" stroke="#8C4FFF" stroke-width="1.5"/>
+<text x="302" y="307" font-size="14" font-weight="600" fill="#8C4FFF">VPC 10.0.0.0/16</text>
+<rect x="305" y="320" width="345" height="610" rx="4" fill="none" stroke="#147EBA" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="317" y="342" font-size="13" font-weight="600" fill="#147EBA">Availability Zone A</text>
+<rect x="670" y="320" width="345" height="610" rx="4" fill="none" stroke="#147EBA" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="682" y="342" font-size="13" font-weight="600" fill="#147EBA">Availability Zone B</text>
+<rect x="318" y="345" width="320" height="165" rx="4" fill="#F2F6E8" stroke="#7AA116" stroke-width="1.5"/>
+<text x="330" y="367" font-size="12" font-weight="600" fill="#7AA116">Public subnet 10.0.0.0/24</text>
+<rect x="318" y="525" width="320" height="185" rx="4" fill="#E6F6F7" stroke="#00A4A6" stroke-width="1.5"/>
+<text x="330" y="547" font-size="12" font-weight="600" fill="#00A4A6">Private app subnet 10.0.10.0/24</text>
+<rect x="318" y="725" width="320" height="190" rx="4" fill="#E6F6F7" stroke="#00A4A6" stroke-width="1.5"/>
+<text x="330" y="747" font-size="12" font-weight="600" fill="#00A4A6">Private DB subnet 10.0.20.0/24</text>
+<rect x="683" y="345" width="320" height="165" rx="4" fill="#F2F6E8" stroke="#7AA116" stroke-width="1.5"/>
+<text x="695" y="367" font-size="12" font-weight="600" fill="#7AA116">Public subnet 10.0.1.0/24</text>
+<rect x="683" y="525" width="320" height="185" rx="4" fill="#E6F6F7" stroke="#00A4A6" stroke-width="1.5"/>
+<text x="695" y="547" font-size="12" font-weight="600" fill="#00A4A6">Private app subnet 10.0.11.0/24</text>
+<rect x="683" y="725" width="320" height="190" rx="4" fill="#E6F6F7" stroke="#00A4A6" stroke-width="1.5"/>
+<text x="695" y="747" font-size="12" font-weight="600" fill="#00A4A6">Private DB subnet 10.0.21.0/24</text>
+<rect x="625.0" y="269.0" width="150" height="32" rx="6" fill="#FFFFFF" stroke="#8C4FFF" stroke-width="1.5"/>
+<rect x="625.0" y="269.0" width="8" height="32" rx="3" fill="#8C4FFF"/>
+<text x="643.0" y="291.0" font-size="14" font-weight="600" fill="#232F3E">Internet Gateway</text>
+<rect x="383.0" y="373.0" width="190" height="54" rx="6" fill="#FFFFFF" stroke="#8C4FFF" stroke-width="1.5"/>
+<rect x="383.0" y="373.0" width="8" height="54" rx="3" fill="#8C4FFF"/>
+<text x="401.0" y="395.0" font-size="14" font-weight="600" fill="#232F3E">NAT instance</text>
+<text x="401.0" y="413.0" font-size="11.5" fill="#5F6B7A">t3.micro (default mode)</text>
+<rect x="748.0" y="373.0" width="190" height="54" rx="6" fill="#FFFFFF" stroke="#8C4FFF" stroke-width="1.5" stroke-dasharray="5,4"/>
+<rect x="748.0" y="373.0" width="8" height="54" rx="3" fill="#8C4FFF"/>
+<text x="766.0" y="395.0" font-size="14" font-weight="600" fill="#232F3E">NAT Gateway</text>
+<text x="766.0" y="413.0" font-size="11.5" fill="#5F6B7A">full-ha mode, one per AZ</text>
+<rect x="340" y="448" width="640" height="48" rx="6" fill="#FFFFFF" stroke="#8C4FFF" stroke-width="1.5"/>
+<rect x="340" y="448" width="8" height="48" rx="3" fill="#8C4FFF"/>
+<text x="360" y="468" font-size="14" font-weight="600" fill="#232F3E">Application Load Balancer</text>
+<text x="360" y="486" font-size="11.5" fill="#5F6B7A">Listener :80 (and :443 with ACM), target group health check /health</text>
+<rect x="770" y="455" width="200" height="34" rx="5" fill="#FFFFFF" stroke="#DD344C" stroke-width="1.5"/>
+<text x="782" y="476" font-size="12.5" font-weight="600" fill="#DD344C">AWS WAF: rate limit, OWASP</text>
+<rect x="333" y="560" width="655" height="135" rx="6" fill="none" stroke="#ED7100" stroke-width="1.5" stroke-dasharray="7,4"/>
+<text x="345" y="580" font-size="12.5" font-weight="600" fill="#ED7100">Auto Scaling group: min 2, max 4, target tracking CPU 50%</text>
+<rect x="373.0" y="608.0" width="210" height="54" rx="6" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.5"/>
+<rect x="373.0" y="608.0" width="8" height="54" rx="3" fill="#ED7100"/>
+<text x="391.0" y="630.0" font-size="14" font-weight="600" fill="#232F3E">EC2 app instance</text>
+<text x="391.0" y="648.0" font-size="11.5" fill="#5F6B7A">t3.micro, AL2023, gunicorn</text>
+<rect x="738.0" y="608.0" width="210" height="54" rx="6" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.5"/>
+<rect x="738.0" y="608.0" width="8" height="54" rx="3" fill="#ED7100"/>
+<text x="756.0" y="630.0" font-size="14" font-weight="600" fill="#232F3E">EC2 app instance</text>
+<text x="756.0" y="648.0" font-size="11.5" fill="#5F6B7A">t3.micro, AL2023, gunicorn</text>
+<rect x="373.0" y="793.0" width="210" height="54" rx="6" fill="#FFFFFF" stroke="#C925D1" stroke-width="1.5"/>
+<rect x="373.0" y="793.0" width="8" height="54" rx="3" fill="#C925D1"/>
+<text x="391.0" y="815.0" font-size="14" font-weight="600" fill="#232F3E">RDS PostgreSQL</text>
+<text x="391.0" y="833.0" font-size="11.5" fill="#5F6B7A">db.t4g.micro primary</text>
+<rect x="738.0" y="793.0" width="210" height="54" rx="6" fill="#FFFFFF" stroke="#C925D1" stroke-width="1.5" stroke-dasharray="5,4"/>
+<rect x="738.0" y="793.0" width="8" height="54" rx="3" fill="#C925D1"/>
+<text x="756.0" y="815.0" font-size="14" font-weight="600" fill="#232F3E">RDS standby</text>
+<text x="756.0" y="833.0" font-size="11.5" fill="#5F6B7A">Multi-AZ (full-ha mode)</text>
+<line x1="573" y1="820" x2="738" y2="820" stroke="#232F3E" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<text x="655" y="810" font-size="11" fill="#5F6B7A" text-anchor="middle">sync replication</text>
+<text x="330" y="900" font-size="11.5" fill="#5F6B7A">NACL: only PostgreSQL from app subnets</text>
+<rect x="1095.0" y="303.0" width="250" height="54" rx="6" fill="#FFFFFF" stroke="#7AA116" stroke-width="1.5"/>
+<rect x="1095.0" y="303.0" width="8" height="54" rx="3" fill="#7AA116"/>
+<text x="1113.0" y="325.0" font-size="14" font-weight="600" fill="#232F3E">S3 static bucket</text>
+<text x="1113.0" y="343.0" font-size="11.5" fill="#5F6B7A">private, read via CloudFront OAC</text>
+<rect x="1095.0" y="383.0" width="250" height="54" rx="6" fill="#FFFFFF" stroke="#7AA116" stroke-width="1.5"/>
+<rect x="1095.0" y="383.0" width="8" height="54" rx="3" fill="#7AA116"/>
+<text x="1113.0" y="405.0" font-size="14" font-weight="600" fill="#232F3E">S3 artifacts bucket</text>
+<text x="1113.0" y="423.0" font-size="11.5" fill="#5F6B7A">versioned app releases (zip)</text>
+<rect x="1095.0" y="463.0" width="250" height="54" rx="6" fill="#FFFFFF" stroke="#E7157B" stroke-width="1.5"/>
+<rect x="1095.0" y="463.0" width="8" height="54" rx="3" fill="#E7157B"/>
+<text x="1113.0" y="485.0" font-size="14" font-weight="600" fill="#232F3E">Systems Manager</text>
+<text x="1113.0" y="503.0" font-size="11.5" fill="#5F6B7A">Session Manager, Parameter Store</text>
+<rect x="1095.0" y="543.0" width="250" height="54" rx="6" fill="#FFFFFF" stroke="#DD344C" stroke-width="1.5"/>
+<rect x="1095.0" y="543.0" width="8" height="54" rx="3" fill="#DD344C"/>
+<text x="1113.0" y="565.0" font-size="14" font-weight="600" fill="#232F3E">Secrets Manager</text>
+<text x="1113.0" y="583.0" font-size="11.5" fill="#5F6B7A">RDS-managed DB password</text>
+<rect x="1095.0" y="623.0" width="250" height="54" rx="6" fill="#FFFFFF" stroke="#E7157B" stroke-width="1.5"/>
+<rect x="1095.0" y="623.0" width="8" height="54" rx="3" fill="#E7157B"/>
+<text x="1113.0" y="645.0" font-size="14" font-weight="600" fill="#232F3E">CloudWatch</text>
+<text x="1113.0" y="663.0" font-size="11.5" fill="#5F6B7A">dashboard, alarms, metrics</text>
+<rect x="1095.0" y="703.0" width="250" height="54" rx="6" fill="#FFFFFF" stroke="#E7157B" stroke-width="1.5"/>
+<rect x="1095.0" y="703.0" width="8" height="54" rx="3" fill="#E7157B"/>
+<text x="1113.0" y="725.0" font-size="14" font-weight="600" fill="#232F3E">SNS</text>
+<text x="1113.0" y="743.0" font-size="11.5" fill="#5F6B7A">email alerts + scaling events</text>
+<rect x="1095.0" y="783.0" width="250" height="54" rx="6" fill="#FFFFFF" stroke="#DD344C" stroke-width="1.5"/>
+<rect x="1095.0" y="783.0" width="8" height="54" rx="3" fill="#DD344C"/>
+<text x="1113.0" y="805.0" font-size="14" font-weight="600" fill="#232F3E">IAM</text>
+<text x="1113.0" y="823.0" font-size="11.5" fill="#5F6B7A">instance role (least privilege)</text>
+<rect x="978.0" y="388.0" width="104" height="44" rx="6" fill="#FFFFFF" stroke="#8C4FFF" stroke-width="1.5"/>
+<rect x="978.0" y="388.0" width="8" height="44" rx="3" fill="#8C4FFF"/>
+<text x="996.0" y="410.0" font-size="14" font-weight="600" fill="#232F3E">S3 endpoint</text>
+<text x="996.0" y="428.0" font-size="11.5" fill="#5F6B7A">gateway type</text>
+<line x1="700" y1="132" x2="700" y2="268" stroke="#232F3E" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="708" y="215" font-size="11.5" fill="#5F6B7A" text-anchor="start">HTTP(S)</text>
+<line x1="700" y1="301" x2="700" y2="446" stroke="#232F3E" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="595" y1="105" x2="625" y2="105" stroke="#232F3E" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="610" y="96" font-size="11" fill="#5F6B7A" text-anchor="middle">DNS</text>
+<path d="M775,100 C900,100 1000,190 1098,200" fill="none" stroke="#232F3E" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="905" y="128" font-size="11.5" fill="#5F6B7A" text-anchor="start">static assets</text>
+<line x1="1200" y1="232" x2="1200" y2="302" stroke="#232F3E" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="1208" y="270" font-size="11.5" fill="#5F6B7A" text-anchor="start">OAC</text>
+<line x1="478" y1="497" x2="478" y2="607" stroke="#232F3E" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="843" y1="497" x2="843" y2="607" stroke="#232F3E" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="478" y1="663" x2="478" y2="792" stroke="#232F3E" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="486" y="775" font-size="11.5" fill="#5F6B7A" text-anchor="start">SQL over TLS</text>
+<path d="M843,663 C843,740 620,740 560,792" fill="none" stroke="#232F3E" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M410,607 C380,560 380,450 400,427" fill="none" stroke="#232F3E" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<text x="316" y="520" font-size="11.5" fill="#5F6B7A" text-anchor="start">outbound</text>
+<path d="M948,625 C1000,600 1030,500 1030,433" fill="none" stroke="#232F3E" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<text x="958" y="560" font-size="11.5" fill="#5F6B7A" text-anchor="start">release zip</text>
+<line x1="1082" y1="410" x2="1093" y2="410" stroke="#232F3E" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M195,640 C240,640 300,640 331,640" fill="none" stroke="#232F3E" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="110" y="690" font-size="11.5" fill="#5F6B7A" text-anchor="middle">upload release, update SSM,</text>
+<text x="110" y="705" font-size="11.5" fill="#5F6B7A" text-anchor="middle">start instance refresh</text>
+<text x="110" y="720" font-size="11.5" fill="#5F6B7A" text-anchor="middle">terraform plan / apply</text>
+</svg>
